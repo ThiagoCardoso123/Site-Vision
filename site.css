@@ -54,7 +54,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,textare
 .cta{padding:48px 0 28px}.cta-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:140px;align-items:start}.cta h2{font-weight:500;margin-bottom:.3em}
 .form{display:grid;gap:6px}.form label{font-size:14px;margin-top:10px}
 .form input,.form textarea{font:16px var(--font);min-height:50px;padding:12px 22px;border-radius:26px;border:0;background:var(--field);color:var(--ink);width:100%}
-.form .btn{margin-top:18px;justify-self:center}.form-msg{margin:10px 0 0;font-size:14px;background:rgba(255,255,255,.16);padding:10px 14px;border-radius:10px}
+.form .btn{margin-top:18px;justify-self:center}.form-msg a{color:#fff;font-weight:600}.form-msg{margin:10px 0 0;font-size:14px;background:rgba(255,255,255,.16);padding:10px 14px;border-radius:10px}
 /* instagram */
 .insta{padding:28px 0 36px}.insta h2{text-align:center;font-weight:500;margin-bottom:28px}.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.igrid img{width:100%;aspect-ratio:1/1;object-fit:cover}.igrid a:hover{opacity:.85}
 /* páginas internas */

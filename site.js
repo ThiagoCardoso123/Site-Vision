@@ -19,16 +19,22 @@ document.querySelectorAll('.car').forEach(function(c){
 // Menu no celular.
 var mb=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
 mb.addEventListener('click',function(){ var o=menu.classList.toggle('open'); mb.setAttribute('aria-expanded',o); });
-// Formulários: ainda sem destino de envio configurado.
+// Formulário: valida os campos e abre o WhatsApp da Vision com a mensagem preenchida.
 document.querySelectorAll('form.form').forEach(function(f){
   f.addEventListener('submit',function(e){
     e.preventDefault(); var m=f.querySelector('.form-msg'); m.hidden=false;
     var miss=[].filter.call(f.querySelectorAll('[required]'),function(i){return !i.value.trim()});
     if(miss.length){ m.textContent='Preencha todos os campos obrigatórios.'; miss[0].focus(); return; }
-    m.innerHTML='Não foi possível enviar por aqui. Fale com a Vision pelo WhatsApp: <a href="https://api.whatsapp.com/send/?phone=5547999670219">(47) 99967-0219</a>.';
+    var em=f.querySelector('[type=email]');
+    if(em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){ m.textContent='Confira o e-mail informado.'; em.focus(); return; }
+    var v=function(n){ return f.querySelector('[name='+n+']').value.trim(); };
+    var txt='Olá! Vim pelo site da Vision e gostaria de falar sobre um projeto.\n\n*Nome ou Empresa:* '+v('nome')+'\n*Telefone:* '+v('telefone')+'\n*E-mail:* '+v('email')+'\n*Mensagem:* '+v('mensagem');
+    var url='https://wa.me/5547999670219?text='+encodeURIComponent(txt);
+    m.textContent='Abrindo o WhatsApp com a sua mensagem. Se não abrir, ';
+    var a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; a.textContent='toque aqui para enviar'; m.appendChild(a); m.appendChild(document.createTextNode('.'));
+    var w=null; try{ w=window.open(url,'_blank','noopener'); }catch(err){}
   });
 });
-
 // Vídeo: a capa vira o player do YouTube ao clicar.
 document.querySelectorAll('a.video').forEach(function(a){
   a.addEventListener('click',function(e){
