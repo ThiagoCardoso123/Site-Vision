@@ -1,16 +1,14 @@
-// Carrosséis: botões, bolinhas e setas do teclado rolam um slide; o hero avança sozinho e pausa ao interagir.
+// Carrosséis: avançam sozinhos e pausam ao interagir; bolinhas (banners), teclado e arrastar também trocam o slide.
 document.querySelectorAll('.car').forEach(function(c){
   var t=c.querySelector('.car-track'), dots=c.querySelectorAll('.car-dots button'), n=t.children.length, timer=null;
   function idx(){ return Math.round(t.scrollLeft/Math.max(1,t.clientWidth)); }
   function to(i){ i=(i+n)%n; t.scrollTo({left:i*t.clientWidth,behavior:'smooth'}); }
   function mark(){ var i=idx(); dots.forEach(function(d,k){ d.classList.toggle('on',k===i); }); }
-  c.querySelector('.prev').addEventListener('click',function(){to(idx()-1)});
-  c.querySelector('.next').addEventListener('click',function(){to(idx()+1)});
   dots.forEach(function(d,k){ d.addEventListener('click',function(){to(k)}); });
   t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){to(idx()+1);e.preventDefault()} if(e.key==='ArrowLeft'){to(idx()-1);e.preventDefault()} });
   t.addEventListener('scroll',mark,{passive:true}); mark();
   if(c.classList.contains('auto') && !matchMedia('(prefers-reduced-motion:reduce)').matches){
-    var start=function(){ stop(); timer=setInterval(function(){ if(c.offsetParent) to(idx()+1); },6000); }, stop=function(){ clearInterval(timer); };
+    var start=function(){ stop(); timer=setInterval(function(){ if(c.offsetParent) to(idx()+1); },dots.length?6000:4000); }, stop=function(){ clearInterval(timer); };
     ['pointerenter','focusin','touchstart'].forEach(function(ev){ c.addEventListener(ev,stop,{passive:true}); });
     ['pointerleave','focusout'].forEach(function(ev){ c.addEventListener(ev,start); });
     start();
